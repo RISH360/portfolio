@@ -539,6 +539,34 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       tools: ["Figma", "Adobe Photoshop", "Adobe Illustrator", "Prototyping"]
     },
+    'project-11': {
+      title: "Ramzan Poster",
+      category: "Brand Campaign & Ad Creative Design",
+      year: "2024",
+      image: "assets/images/poster-Ramzan full view.png",
+      overview: "Multi-channel advertising campaigns featuring 3D glowing cyber hardware product visuals and festive Christmas retail promotional assets. Designed to maintain brand prestige while driving record holiday conversion.",
+      deliverables: [
+        "High-Resolution 3D Hardware Vector Product Renders",
+        "E-Commerce Holiday Banner Suites & Display Ads",
+        "Print Highway Billboards & Retail Storefront Collaterals",
+        "Cohesive Typography and Brand Color Harmony System"
+      ],
+      tools: ["Adobe Illustrator", "Adobe Photoshop", "Ad Creative", "Layout"]
+    },
+    'project-12': {
+      title: "New Year Poster",
+      category: "Brand Campaign & Ad Creative Design",
+      year: "2024",
+      image: "assets/images/poster- New Year full view.png",
+      overview: "Multi-channel advertising campaigns featuring 3D glowing cyber hardware product visuals and festive Christmas retail promotional assets. Designed to maintain brand prestige while driving record holiday conversion.",
+      deliverables: [
+        "High-Resolution 3D Hardware Vector Product Renders",
+        "E-Commerce Holiday Banner Suites & Display Ads",
+        "Print Highway Billboards & Retail Storefront Collaterals",
+        "Cohesive Typography and Brand Color Harmony System"
+      ],
+      tools: ["Adobe Illustrator", "Adobe Photoshop", "Ad Creative", "Layout"]
+    },
     'project-video-1': {
       title: "UI Flow Labs — Clean Tech Commercial Motion Ad",
       category: "Commercial Motion Graphics & Video Editing",
@@ -555,6 +583,21 @@ document.addEventListener('DOMContentLoaded', () => {
       tools: ["Adobe Premiere Pro", "Adobe After Effects", "3D Motion Design", "Sound Design"]
     },
     'project-video-2': {
+      title: "Ponmani Rice Ad Reel",
+      category: "Food Ad & Reel Editing",
+      year: "2026",
+      image: "assets/images/video-ponmani-cover.jpg",
+      video: "assets/videos/PONMANI VD.mp4",
+      overview: "A vibrant, rhythm-synchronized travel film highlighting Kerala's scenic backwaters, houseboats, and rich cultural traditions for TripSogo tourism. Built with dynamic speed ramps, immersive ambient audio, and warm cinematic color grading.",
+      deliverables: [
+        "Cinematic 4K Color Grading & Lumetri Looks",
+        "Rhythmic Beat-Matched Jump Cuts & Speed Ramps",
+        "Spatial Ambient Sound Design & Traditional Music Scoring",
+        "Over 90K Organic Reach on Tourism Campaign Reels"
+      ],
+      tools: ["Adobe Premiere Pro", "Color Grading", "Sound Design", "After Effects"]
+    },
+    'project-video-3': {
       title: "TripSogo — Cinematic Kerala Tourism & Cultural Wanderlust Reel",
       category: "Cinematic Travel Film & Reel Editing",
       year: "2025",
@@ -575,18 +618,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalCloseBtn = document.getElementById('modal-close-btn');
   const modalContentTarget = document.getElementById('modal-content-target');
 
-  let modalVideoTimer = null;
-  let modalCountdownInterval = null;
-
   function stopModalVideo() {
-    if (modalVideoTimer) {
-      clearTimeout(modalVideoTimer);
-      modalVideoTimer = null;
-    }
-    if (modalCountdownInterval) {
-      clearInterval(modalCountdownInterval);
-      modalCountdownInterval = null;
-    }
     const v = document.getElementById('project-modal-video');
     if (v) {
       v.pause();
@@ -606,6 +638,7 @@ document.addEventListener('DOMContentLoaded', () => {
                src="${data.video}" 
                poster="${data.image}" 
                playsinline 
+               loop 
                controls 
                controlsList="nodownload nofullscreen noplaybackrate" 
                disablePictureInPicture 
@@ -620,10 +653,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <span>Protected Project • View Only</span>
         </div>
 
-        <!-- Top-Right: Auto-play 5s Preview Countdown Timer Badge -->
+        <!-- Top-Right: Playback Status Badge -->
         <div id="video-timer-badge" style="position: absolute; top: 12px; right: 12px; background: rgba(3, 7, 18, 0.88); border: 1px solid rgba(6, 182, 212, 0.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 6px 14px; border-radius: 9999px; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; color: var(--cyan); display: flex; align-items: center; gap: 8px; z-index: 10; pointer-events: none; box-shadow: 0 4px 20px rgba(0,0,0,0.6);">
           <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); display: inline-block; box-shadow: 0 0 10px var(--cyan);"></span>
-          <span id="video-timer-text">Auto-playing preview (5s)</span>
+          <span id="video-timer-text">Playing • Protected Preview</span>
         </div>
       </div>
     ` : `
@@ -722,43 +755,16 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         }
 
-        let secondsRemaining = 5;
-        modalCountdownInterval = setInterval(() => {
-          secondsRemaining--;
-          if (secondsRemaining > 0 && timerText) {
-            timerText.textContent = `Auto-playing preview (${secondsRemaining}s)`;
-          }
-        }, 1000);
-
-        modalVideoTimer = setTimeout(() => {
-          if (modalVideo && !modalVideo.paused) {
-            modalVideo.pause();
-          }
-          if (modalCountdownInterval) {
-            clearInterval(modalCountdownInterval);
-            modalCountdownInterval = null;
-          }
-          if (timerBadge) {
-            timerBadge.innerHTML = '<i class="fa-solid fa-circle-check" style="color: var(--emerald);"></i> <span>5s preview finished • Press play to continue</span>';
-          }
-        }, 5000);
-
-        // Update badge dynamically when user manually plays or pauses after preview
+        // Update badge dynamically when user plays or pauses
         modalVideo.addEventListener('play', () => {
-          if (!modalVideoTimer && timerBadge) {
+          if (timerBadge) {
             timerBadge.innerHTML = '<i class="fa-solid fa-play" style="color: var(--cyan);"></i> <span>Playing • Protected Preview</span>';
           }
         });
 
         modalVideo.addEventListener('pause', () => {
-          if (!modalVideoTimer && timerBadge && modalVideo.currentTime < modalVideo.duration) {
+          if (timerBadge && modalVideo.currentTime < modalVideo.duration) {
             timerBadge.innerHTML = '<i class="fa-solid fa-pause" style="color: var(--cyan);"></i> <span>Paused • Press play to resume</span>';
-          }
-        });
-
-        modalVideo.addEventListener('ended', () => {
-          if (timerBadge) {
-            timerBadge.innerHTML = '<i class="fa-solid fa-rotate-right" style="color: var(--cyan);"></i> <span>Video completed</span>';
           }
         });
       }

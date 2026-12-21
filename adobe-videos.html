@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Mohamed Rishan — Complete Adobe Videos Gallery featuring commercial motion graphics, reels, and UI animations crafted in Premiere Pro & After Effects.">
+  <title>Adobe Videos Gallery — MOHAMED RISHAN</title>
+
+  <!-- Google Fonts: Outfit, Syne, Space Grotesk, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700;900&family=Syne:wght@700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="futuristic-theme adobe-gallery-page">
+
+  <!-- ==================== CUSTOM MOUSE POINTER MOTION EFFECT ==================== -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+  <canvas id="cursor-canvas" class="cursor-trail-canvas"></canvas>
+
+  <!-- Ambient Cyber Lighting & Tech Grid Overlay -->
+  <div class="cyber-grid-overlay"></div>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+  <div class="ambient-glow glow-4"></div>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-bar" id="scroll-progress"></div>
+
+  <!-- ==================== HEADER & NAVIGATION ==================== -->
+  <header class="site-header scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo magnetic-btn">
+        <span class="logo-symbol"><i class="fa-solid fa-cube"></i></span>
+        <span class="logo-text">RISHAN<span class="dot">.</span></span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html#home" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="index.html#work" class="nav-link">Work</a></li>
+          <li class="nav-item"><a href="adobe-designs.html" class="nav-link">Adobe Designs</a></li>
+          <li class="nav-item"><a href="adobe-videos.html" class="nav-link active">Adobe Videos</a></li>
+          <li class="nav-item"><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html#work" class="btn btn-outline btn-sm nav-cta magnetic-btn">
+          <i class="fa-solid fa-arrow-left"></i> Back to Portfolio
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="adobe-gallery-main">
+    <section class="section adobe-gallery-hero">
+      <div class="container">
+        <div class="adobe-gallery-header">
+          <div class="adobe-hero-badges">
+            <span class="section-tag">PREMIERE PRO &amp; AFTER EFFECTS</span>
+            <span class="adobe-count-pill" id="adobe-video-count-pill">
+              <i class="fa-solid fa-film"></i> <span id="loaded-video-count">10</span> Videos
+            </span>
+          </div>
+
+          <h1 class="section-title adobe-gallery-title">
+            Adobe <span class="gradient-text">VIDEOS</span> Gallery<span class="title-dot">.</span>
+          </h1>
+          <p class="section-description">
+            Commercial advertisements, cinematic reels, motion graphics, and UI animations crafted in Adobe Premiere Pro
+            and After Effects. Click any video to play continuously, or upload your own videos below.
+          </p>
+        </div>
+
+        <!-- Filter & Upload Toolbar -->
+        <div class="adobe-toolbar glass-panel" id="video-dropzone">
+          <div class="adobe-filter-group" id="video-filters">
+            <button class="filter-btn active" data-filter="all">All Videos</button>
+            <button class="filter-btn" data-filter="commercial">Commercial</button>
+            <button class="filter-btn" data-filter="reels">Reels</button>
+            <button class="filter-btn" data-filter="motion">Motion Graphics</button>
+          </div>
+
+          <div class="adobe-upload-actions">
+            <select id="video-upload-category" class="adobe-category-select" aria-label="Video upload category">
+              <option value="commercial">Commercial</option>
+              <option value="reels">Reels</option>
+              <option value="motion">Motion Graphics</option>
+            </select>
+            <input type="file" id="video-upload-input" accept="video/*" multiple hidden>
+            <button class="btn btn-primary btn-sm magnetic-btn" id="video-upload-btn" type="button">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Upload Videos</span>
+            </button>
+            <button class="btn btn-outline btn-sm" id="video-clear-uploads-btn" type="button" style="display: none;">
+              <i class="fa-solid fa-trash-can"></i>
+              <span>Clear Uploads</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="adobe-drop-hint">
+          <i class="fa-solid fa-circle-info"></i>
+          Tip: Drag &amp; drop video files onto the toolbar or click any upload card below (saved locally in your browser).
+        </p>
+
+        <!-- Video Gallery Grid -->
+        <div class="adobe-video-grid" id="adobe-video-grid">
+          <!-- Populated dynamically by adobe-videos.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIDEO LIGHTBOX MODAL ==================== -->
+  <div class="modal-backdrop" id="video-lightbox" aria-hidden="true">
+    <div class="modal-dialog glass-panel adobe-lightbox-dialog">
+      <button class="modal-close" id="video-lightbox-close-btn" aria-label="Close lightbox">&times;</button>
+
+      <div class="adobe-lightbox-body">
+        <div class="adobe-lightbox-media">
+          <button class="lightbox-nav-btn lightbox-prev" id="video-lightbox-prev-btn" aria-label="Previous video">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <video id="video-lightbox-player" playsinline loop controls controlsList="nodownload"
+            oncontextmenu="return false;" style="width: 100%; max-height: 70vh; background: #000;"></video>
+          <button class="lightbox-nav-btn lightbox-next" id="video-lightbox-next-btn" aria-label="Next video">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="adobe-lightbox-info">
+          <div class="adobe-lightbox-meta">
+            <span class="modal-category-badge" id="video-lightbox-category">Commercial</span>
+            <span class="adobe-lightbox-index" id="video-lightbox-index">#01 / 6</span>
+          </div>
+          <h3 class="adobe-lightbox-title" id="video-lightbox-title">Video Title</h3>
+          <p class="adobe-lightbox-desc" id="video-lightbox-desc"></p>
+          <div class="adobe-lightbox-tools" id="video-lightbox-tools"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-notification" id="toast-notification" role="status" aria-live="polite"></div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-symbol"><i class="fa-solid fa-cube"></i></span>
+            <span class="logo-text">RISHAN<span class="dot">.</span></span>
+          </a>
+          <p class="footer-tagline">Designing the visual future, one pixel &amp; frame at a time.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html#home">Home</a>
+          <a href="index.html#work">Work</a>
+          <a href="adobe-designs.html">Adobe Designs</a>
+          <a href="adobe-videos.html">Adobe Videos</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Mohamed Rishan. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="adobe-videos.js"></script>
+</body>
+
+</html>
