@@ -152,16 +152,6 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       id: 'vid-12',
-      title: 'Brand Motion Cut 1220',
-      category: 'motion',
-      categoryLabel: 'Motion Graphics',
-      video: 'assets/videos/1220 3.mp4',
-      poster: '',
-      desc: 'Dynamic motion graphics edit with layered visual effects and synchronized sound design.',
-      tools: ['Adobe After Effects', 'Premiere Pro', 'Motion Graphics']
-    },
-    {
-      id: 'vid-13',
       title: 'Finergy Solar Ad 03',
       category: 'commercial',
       categoryLabel: 'Commercial',
@@ -171,27 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tools: ['Adobe Premiere Pro', 'After Effects', 'Commercial']
     },
     {
-      id: 'vid-14',
-      title: 'Finnest New Year Resolution 2026',
-      category: 'reels',
-      categoryLabel: 'Reels',
-      video: 'assets/videos/Finnest New Year Resolution 2026 (1).mp4',
-      poster: '',
-      desc: 'New Year campaign reel crafted with energetic pacing, typography, and celebratory visuals.',
-      tools: ['Adobe Premiere Pro', 'Reels', 'Motion Ad']
-    },
-    {
-      id: 'vid-15',
-      title: 'Football Fiesta Event Reel',
-      category: 'reels',
-      categoryLabel: 'Reels',
-      video: 'assets/videos/football fiesta video 02.mp4',
-      poster: '',
-      desc: 'High-energy sports event promo reel with beat-synced cuts and dynamic motion transitions.',
-      tools: ['Adobe Premiere Pro', 'Reels', 'Sports Promo']
-    },
-    {
-      id: 'vid-16',
+      id: 'vid-13',
       title: 'Good Friday Campaign Video',
       category: 'motion',
       categoryLabel: 'Motion Graphics',
@@ -201,17 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tools: ['Adobe After Effects', 'Premiere Pro', 'Campaign']
     },
     {
-      id: 'vid-17',
-      title: 'Halloween Day Motion Ad',
-      category: 'motion',
-      categoryLabel: 'Motion Graphics',
-      video: 'assets/videos/Halloween Day.mp4',
-      poster: '',
-      desc: 'Themed Halloween motion graphics creative with stylized effects and dramatic sound design.',
-      tools: ['Adobe After Effects', 'Motion Graphics', 'Sound Design']
-    },
-    {
-      id: 'vid-18',
+      id: 'vid-14',
       title: 'Highlight Reel 08',
       category: 'reels',
       categoryLabel: 'Reels',
@@ -221,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tools: ['Adobe Premiere Pro', 'Reels', 'Color Grading']
     },
     {
-      id: 'vid-19',
+      id: 'vid-15',
       title: 'Modern UI/UX Solutions Promo',
       category: 'commercial',
       categoryLabel: 'Commercial',
