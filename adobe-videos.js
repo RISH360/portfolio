@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'motion',
       categoryLabel: 'Motion Graphics',
       video: 'assets/videos/1220 3.mp4',
-      poster: '',
+      poster: 'assets/images/video-motion-03-banner.jpg',
       desc: 'Dynamic motion graphics edit with layered visual effects and synchronized sound design.',
       tools: ['Adobe After Effects', 'Premiere Pro', 'Motion Graphics']
     },
@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'reels',
       categoryLabel: 'Reels',
       video: 'assets/videos/Finnest New Year Resolution 2026 (1).mp4',
-      poster: '',
+      poster: 'assets/images/poster- New Year full view.png',
       desc: 'New Year campaign reel crafted with energetic pacing, typography, and celebratory visuals.',
       tools: ['Adobe Premiere Pro', 'Reels', 'Motion Ad']
     },
@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'reels',
       categoryLabel: 'Reels',
       video: 'assets/videos/football fiesta video 02.mp4',
-      poster: '',
+      poster: 'assets/images/video-football-fiesta-banner.jpg',
       desc: 'High-energy sports event promo reel with beat-synced cuts and dynamic motion transitions.',
       tools: ['Adobe Premiere Pro', 'Reels', 'Sports Promo']
     },
@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'motion',
       categoryLabel: 'Motion Graphics',
       video: 'assets/videos/Halloween Day.mp4',
-      poster: '',
+      poster: 'assets/images/video-halloween-banner.jpg',
       desc: 'Themed Halloween motion graphics creative with stylized effects and dramatic sound design.',
       tools: ['Adobe After Effects', 'Motion Graphics', 'Sound Design']
     },
@@ -246,7 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'reels',
       categoryLabel: 'Reels',
       video: 'assets/videos/finnest sports event video.mp4',
-      poster: '',
+      poster: 'assets/images/video-sports-event-banner.jpg',
       desc: 'Event highlight film capturing athletic energy, crowd moments, and dynamic editorial pacing.',
       tools: ['Adobe Premiere Pro', 'Event Film', 'Color Grading']
     }
