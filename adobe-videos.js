@@ -189,6 +189,66 @@ document.addEventListener('DOMContentLoaded', () => {
       poster: 'assets/images/video-promo-1112-banner.jpg',
       desc: 'Digital brand promo showcasing modern UI/UX solutions with sleek motion typography.',
       tools: ['Adobe After Effects', 'Premiere Pro', 'UI Motion']
+    },
+    {
+      id: 'vid-16',
+      title: 'Brand Motion Cut 1220',
+      category: 'motion',
+      categoryLabel: 'Motion Graphics',
+      video: 'assets/videos/1220 3.mp4',
+      poster: '',
+      desc: 'Dynamic motion graphics edit with layered visual effects and synchronized sound design.',
+      tools: ['Adobe After Effects', 'Premiere Pro', 'Motion Graphics']
+    },
+    {
+      id: 'vid-17',
+      title: 'Finnest New Year Resolution 2026',
+      category: 'reels',
+      categoryLabel: 'Reels',
+      video: 'assets/videos/Finnest New Year Resolution 2026 (1).mp4',
+      poster: '',
+      desc: 'New Year campaign reel crafted with energetic pacing, typography, and celebratory visuals.',
+      tools: ['Adobe Premiere Pro', 'Reels', 'Motion Ad']
+    },
+    {
+      id: 'vid-18',
+      title: 'Football Fiesta Event Reel',
+      category: 'reels',
+      categoryLabel: 'Reels',
+      video: 'assets/videos/football fiesta video 02.mp4',
+      poster: '',
+      desc: 'High-energy sports event promo reel with beat-synced cuts and dynamic motion transitions.',
+      tools: ['Adobe Premiere Pro', 'Reels', 'Sports Promo']
+    },
+    {
+      id: 'vid-19',
+      title: 'Halloween Day Motion Ad',
+      category: 'motion',
+      categoryLabel: 'Motion Graphics',
+      video: 'assets/videos/Halloween Day.mp4',
+      poster: '',
+      desc: 'Themed Halloween motion graphics creative with stylized effects and dramatic sound design.',
+      tools: ['Adobe After Effects', 'Motion Graphics', 'Sound Design']
+    },
+    {
+      id: 'vid-20',
+      title: 'Finergy Showcase Film',
+      category: 'commercial',
+      categoryLabel: 'Commercial',
+      video: 'assets/videos/finergy.mp4',
+      poster: 'assets/images/video-finergy-cover.png',
+      desc: 'Full-length Finergy commercial showcase film highlighting clean energy innovation.',
+      tools: ['Adobe Premiere Pro', 'After Effects', 'Commercial']
+    },
+    {
+      id: 'vid-21',
+      title: 'Finnest Sports Event Film',
+      category: 'reels',
+      categoryLabel: 'Reels',
+      video: 'assets/videos/finnest sports event video.mp4',
+      poster: '',
+      desc: 'Event highlight film capturing athletic energy, crowd moments, and dynamic editorial pacing.',
+      tools: ['Adobe Premiere Pro', 'Event Film', 'Color Grading']
     }
   ];
 
