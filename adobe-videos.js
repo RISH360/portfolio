@@ -208,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
       categoryLabel: 'Reels',
       video: 'assets/videos/Finnest New Year Resolution 2026 (1).mp4',
       lfs: true,
-      poster: 'assets/images/poster- New Year full view.png',
+      poster: 'assets/images/video-newyear-2026-banner.jpg',
       desc: 'New Year campaign reel crafted with energetic pacing, typography, and celebratory visuals.',
       tools: ['Adobe Premiere Pro', 'Reels', 'Motion Ad']
     },
@@ -241,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
       categoryLabel: 'Commercial',
       video: 'assets/videos/finergy.mp4',
       lfs: true,
-      poster: 'assets/images/video-finergy-cover.png',
+      poster: 'assets/images/video-finergy-showcase-banner.jpg',
       desc: 'Full-length Finergy commercial showcase film highlighting clean energy innovation.',
       tools: ['Adobe Premiere Pro', 'After Effects', 'Commercial']
     },
