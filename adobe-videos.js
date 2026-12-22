@@ -196,6 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'motion',
       categoryLabel: 'Motion Graphics',
       video: 'assets/videos/1220 3.mp4',
+      lfs: true,
       poster: 'assets/images/video-motion-03-banner.jpg',
       desc: 'Dynamic motion graphics edit with layered visual effects and synchronized sound design.',
       tools: ['Adobe After Effects', 'Premiere Pro', 'Motion Graphics']
@@ -206,6 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'reels',
       categoryLabel: 'Reels',
       video: 'assets/videos/Finnest New Year Resolution 2026 (1).mp4',
+      lfs: true,
       poster: 'assets/images/poster- New Year full view.png',
       desc: 'New Year campaign reel crafted with energetic pacing, typography, and celebratory visuals.',
       tools: ['Adobe Premiere Pro', 'Reels', 'Motion Ad']
@@ -216,6 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'reels',
       categoryLabel: 'Reels',
       video: 'assets/videos/football fiesta video 02.mp4',
+      lfs: true,
       poster: 'assets/images/video-football-fiesta-banner.jpg',
       desc: 'High-energy sports event promo reel with beat-synced cuts and dynamic motion transitions.',
       tools: ['Adobe Premiere Pro', 'Reels', 'Sports Promo']
@@ -226,6 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'motion',
       categoryLabel: 'Motion Graphics',
       video: 'assets/videos/Halloween Day.mp4',
+      lfs: true,
       poster: 'assets/images/video-halloween-banner.jpg',
       desc: 'Themed Halloween motion graphics creative with stylized effects and dramatic sound design.',
       tools: ['Adobe After Effects', 'Motion Graphics', 'Sound Design']
@@ -236,6 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'commercial',
       categoryLabel: 'Commercial',
       video: 'assets/videos/finergy.mp4',
+      lfs: true,
       poster: 'assets/images/video-finergy-cover.png',
       desc: 'Full-length Finergy commercial showcase film highlighting clean energy innovation.',
       tools: ['Adobe Premiere Pro', 'After Effects', 'Commercial']
@@ -246,6 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
       category: 'reels',
       categoryLabel: 'Reels',
       video: 'assets/videos/finnest sports event video.mp4',
+      lfs: true,
       poster: 'assets/images/video-sports-event-banner.jpg',
       desc: 'Event highlight film capturing athletic energy, crowd moments, and dynamic editorial pacing.',
       tools: ['Adobe Premiere Pro', 'Event Film', 'Color Grading']
@@ -261,6 +267,17 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentVisibleVideos = [];
   let currentLightboxIdx = 0;
 
+  const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  const LFS_MEDIA_BASE = 'https://media.githubusercontent.com/media/RISH360/portfolio/main/';
+
+  function getVideoSrc(item) {
+    const encoded = encodeURI(item.video);
+    if (item.lfs && !isLocalHost) {
+      return LFS_MEDIA_BASE + encoded;
+    }
+    return encoded;
+  }
+
   function renderGallery() {
     if (!videoGrid) return;
     currentVisibleVideos = DEFAULT_VIDEOS.filter((v) => activeFilter === 'all' || v.category === activeFilter);
@@ -271,10 +288,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const card = document.createElement('div');
       card.className = 'adobe-post-card adobe-video-card';
       const slotLabel = `#${String(idx + 1).padStart(2, '0')}`;
+      const videoSrc = getVideoSrc(item);
 
       const mediaHtml = item.poster
         ? `<img src="${encodeURI(item.poster)}" alt="${item.title}" loading="lazy">`
-        : `<video src="${encodeURI(item.video)}#t=0.5" preload="metadata" muted playsinline></video>`;
+        : `<video src="${videoSrc}#t=0.5" preload="metadata" muted playsinline></video>`;
 
       card.innerHTML = `
         <div class="adobe-post-top-badges">
@@ -309,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateLightboxContent() {
     const item = currentVisibleVideos[currentLightboxIdx];
     if (!item || !lightboxPlayer) return;
-    lightboxPlayer.src = encodeURI(item.video);
+    lightboxPlayer.src = getVideoSrc(item);
     lightboxPlayer.load();
     lightboxPlayer.currentTime = 0;
     lightboxPlayer.play().catch(() => {
