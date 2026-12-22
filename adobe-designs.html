@@ -76,7 +76,7 @@
           <div class="adobe-hero-badges">
             <span class="section-tag">ADOBE CREATIVE SUITE ARCHIVE</span>
             <span class="adobe-count-pill" id="adobe-count-pill">
-              <i class="fa-solid fa-layer-group"></i> <span id="loaded-post-count">6</span> / 30 Posts
+              <i class="fa-solid fa-layer-group"></i> <span id="loaded-post-count">134</span> Designs
             </span>
           </div>
 
@@ -84,51 +84,25 @@
             Adobe <span class="gradient-text">DESIGN</span> Gallery<span class="title-dot">.</span>
           </h1>
           <p class="section-description">
-            A curated collection of 30 promotional posters, social media creatives, festival campaigns, and vector
-            artworks crafted in Adobe Photoshop & Illustrator. Click any post to inspect full-size, or upload your own
-            images directly below.
+            A curated collection of promotional posters, visiting cards, letter heads, logos, brochures, and banners
+            crafted in Adobe Photoshop &amp; Illustrator. Click any design to inspect full-size.
           </p>
         </div>
 
-        <!-- Filter & Upload Toolbar -->
-        <div class="adobe-toolbar glass-panel" id="adobe-dropzone">
+        <!-- Filter Toolbar -->
+        <div class="adobe-toolbar glass-panel">
           <div class="adobe-filter-group" id="adobe-filters">
-            <button class="filter-btn active" data-filter="all">Posters</button>
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="posters">Posters</button>
             <button class="filter-btn" data-filter="visiting-card">Visiting Card</button>
             <button class="filter-btn" data-filter="letter-head">Letter Head</button>
             <button class="filter-btn" data-filter="logo">Logo</button>
             <button class="filter-btn" data-filter="brochure">Brochure</button>
             <button class="filter-btn" data-filter="banner">Banner</button>
           </div>
-
-          <div class="adobe-upload-actions">
-            <select id="adobe-upload-category" class="adobe-category-select" aria-label="Upload category">
-              <option value="posters">Posters</option>
-              <option value="visiting-card">Visiting Card</option>
-              <option value="letter-head">Letter Head</option>
-              <option value="logo">Logo</option>
-              <option value="brochure">Brochure</option>
-              <option value="banner">Banner</option>
-            </select>
-            <input type="file" id="adobe-upload-input" accept="image/*" multiple hidden>
-            <button class="btn btn-primary btn-sm magnetic-btn" id="adobe-upload-btn" type="button">
-              <i class="fa-solid fa-cloud-arrow-up"></i>
-              <span>Upload Images</span>
-            </button>
-            <button class="btn btn-outline btn-sm" id="adobe-clear-uploads-btn" type="button" style="display: none;">
-              <i class="fa-solid fa-trash-can"></i>
-              <span>Clear Uploads</span>
-            </button>
-          </div>
         </div>
 
-        <p class="adobe-drop-hint">
-          <i class="fa-solid fa-circle-info"></i>
-          Tip: Drag &amp; drop multiple images onto the toolbar or click any empty slot below to upload directly (saved
-          locally in your browser).
-        </p>
-
-        <!-- 30-Post Gallery Grid -->
+        <!-- Gallery Grid -->
         <div class="adobe-gallery-grid" id="adobe-gallery-grid">
           <!-- Populated dynamically by adobe-designs.js -->
         </div>

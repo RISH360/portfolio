@@ -85,42 +85,20 @@
             Adobe <span class="gradient-text">VIDEOS</span> Gallery<span class="title-dot">.</span>
           </h1>
           <p class="section-description">
-            Commercial advertisements, cinematic reels, motion graphics, and UI animations crafted in Adobe Premiere Pro
-            and After Effects. Click any video to play continuously, or upload your own videos below.
+            Commercial advertisements, cinematic reels, and motion graphics crafted in Adobe Premiere Pro
+            and After Effects. Click any video to play continuously.
           </p>
         </div>
 
-        <!-- Filter & Upload Toolbar -->
-        <div class="adobe-toolbar glass-panel" id="video-dropzone">
+        <!-- Filter Toolbar -->
+        <div class="adobe-toolbar glass-panel">
           <div class="adobe-filter-group" id="video-filters">
             <button class="filter-btn active" data-filter="all">All Videos</button>
             <button class="filter-btn" data-filter="commercial">Commercial</button>
             <button class="filter-btn" data-filter="reels">Reels</button>
             <button class="filter-btn" data-filter="motion">Motion Graphics</button>
           </div>
-
-          <div class="adobe-upload-actions">
-            <select id="video-upload-category" class="adobe-category-select" aria-label="Video upload category">
-              <option value="commercial">Commercial</option>
-              <option value="reels">Reels</option>
-              <option value="motion">Motion Graphics</option>
-            </select>
-            <input type="file" id="video-upload-input" accept="video/*" multiple hidden>
-            <button class="btn btn-primary btn-sm magnetic-btn" id="video-upload-btn" type="button">
-              <i class="fa-solid fa-cloud-arrow-up"></i>
-              <span>Upload Videos</span>
-            </button>
-            <button class="btn btn-outline btn-sm" id="video-clear-uploads-btn" type="button" style="display: none;">
-              <i class="fa-solid fa-trash-can"></i>
-              <span>Clear Uploads</span>
-            </button>
-          </div>
         </div>
-
-        <p class="adobe-drop-hint">
-          <i class="fa-solid fa-circle-info"></i>
-          Tip: Drag &amp; drop video files onto the toolbar or click any upload card below (saved locally in your browser).
-        </p>
 
         <!-- Video Gallery Grid -->
         <div class="adobe-video-grid" id="adobe-video-grid">

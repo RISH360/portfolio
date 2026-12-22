@@ -586,14 +586,14 @@ document.addEventListener('DOMContentLoaded', () => {
       title: "Ponmani Rice Ad Reel",
       category: "Food Ad & Reel Editing",
       year: "2026",
-      image: "assets/images/video-ponmani-cover.jpg",
+      image: "assets/images/video-ponmani-banner.jpg",
       video: "assets/videos/PONMANI VD.mp4",
-      overview: "A vibrant, rhythm-synchronized travel film highlighting Kerala's scenic backwaters, houseboats, and rich cultural traditions for TripSogo tourism. Built with dynamic speed ramps, immersive ambient audio, and warm cinematic color grading.",
+      overview: "A crisp, appetizing food commercial reel crafted for Ponmani Rice. Combines warm golden color grading, rhythm-synced product cuts, clean kinetic callouts, and immersive sound design to highlight purity, aroma, and everyday culinary quality.",
       deliverables: [
-        "Cinematic 4K Color Grading & Lumetri Looks",
-        "Rhythmic Beat-Matched Jump Cuts & Speed Ramps",
-        "Spatial Ambient Sound Design & Traditional Music Scoring",
-        "Over 90K Organic Reach on Tourism Campaign Reels"
+        "15-Second High-Retention Social Media Food Commercial Reel",
+        "Warm Golden Color Grading & Appetizing Product Lighting",
+        "Beat-Synced Editorial Cuts & Clean Kinetic Typography",
+        "Synchronized Audio Mixing & Brand End-Card Motion"
       ],
       tools: ["Adobe Premiere Pro", "Color Grading", "Sound Design", "After Effects"]
     },

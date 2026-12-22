@@ -1,7 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const DB_NAME = 'PortfolioAdobeVideosDB';
-  const DB_STORE = 'uploaded_videos';
-
   // ==================== 1. CUSTOM CURSOR & NAV ====================
   const cursorDot = document.getElementById('cursor-dot');
   const cursorRing = document.getElementById('cursor-ring');
@@ -145,160 +142,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
-  // ==================== 3. INDEXEDDB STORAGE FOR USER VIDEO UPLOADS ====================
-  function openDB() {
-    return new Promise((resolve, reject) => {
-      const req = indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = (e) => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains(DB_STORE)) {
-          db.createObjectStore(DB_STORE, { keyPath: 'id' });
-        }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  async function getAllUploads() {
-    try {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, 'readonly');
-        const req = tx.objectStore(DB_STORE).getAll();
-        req.onsuccess = () => {
-          const items = (req.result || []).sort((a, b) => a.createdAt - b.createdAt);
-          resolve(items);
-        };
-        req.onerror = () => reject(req.error);
-      });
-    } catch {
-      return [];
-    }
-  }
-
-  async function saveUpload(item) {
-    const db = await openDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(DB_STORE, 'readwrite');
-      tx.objectStore(DB_STORE).put(item);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
-  }
-
-  async function deleteUpload(id) {
-    const db = await openDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(DB_STORE, 'readwrite');
-      tx.objectStore(DB_STORE).delete(id);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
-  }
-
-  async function clearAllUploads() {
-    const db = await openDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(DB_STORE, 'readwrite');
-      tx.objectStore(DB_STORE).clear();
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
-  }
-
-  // ==================== 4. GALLERY STATE & RENDERING ====================
+  // ==================== 3. GALLERY STATE & RENDERING ====================
   const videoGrid = document.getElementById('adobe-video-grid');
-  const uploadInput = document.getElementById('video-upload-input');
-  const uploadBtn = document.getElementById('video-upload-btn');
-  const clearUploadsBtn = document.getElementById('video-clear-uploads-btn');
-  const dropzone = document.getElementById('video-dropzone');
   const filterBtns = document.querySelectorAll('#video-filters .filter-btn');
   const loadedCountEl = document.getElementById('loaded-video-count');
-  const uploadCategorySelect = document.getElementById('video-upload-category');
 
-  const CATEGORY_LABELS = {
-    'commercial': 'Commercial',
-    'reels': 'Reels',
-    'motion': 'Motion Graphics'
-  };
-
-  let uploadedVideos = [];
   let activeFilter = 'all';
   let currentVisibleVideos = [];
   let currentLightboxIdx = 0;
-  const objectUrls = new Map();
-
-  function showToast(message) {
-    const toast = document.getElementById('toast-notification');
-    if (!toast) return;
-    toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${message}</span>`;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 3200);
-  }
-
-  function getVideoSrc(item) {
-    if (item.blob) {
-      if (!objectUrls.has(item.id)) {
-        objectUrls.set(item.id, URL.createObjectURL(item.blob));
-      }
-      return objectUrls.get(item.id);
-    }
-    return item.video;
-  }
-
-  async function handleFiles(fileList) {
-    const files = Array.from(fileList).filter((f) => f.type.startsWith('video/'));
-    if (!files.length) {
-      showToast('Please select valid video files (MP4, MOV, WEBM).');
-      return;
-    }
-
-    const selectedCategory = (uploadCategorySelect && uploadCategorySelect.value) || 'commercial';
-    const selectedLabel = CATEGORY_LABELS[selectedCategory] || 'Commercial';
-
-    for (const file of files) {
-      const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
-      const item = {
-        id: `vid-upload-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        title: cleanName || 'Adobe Video Project',
-        category: selectedCategory,
-        categoryLabel: selectedLabel,
-        blob: file,
-        poster: '',
-        desc: `Uploaded ${selectedLabel} video project.`,
-        tools: ['Adobe Premiere Pro', selectedLabel],
-        isUpload: true,
-        createdAt: Date.now()
-      };
-      await saveUpload(item);
-      uploadedVideos.push(item);
-    }
-
-    renderGallery();
-    showToast(`Added ${files.length} video${files.length > 1 ? 's' : ''} to ${selectedLabel}.`);
-  }
 
   function renderGallery() {
     if (!videoGrid) return;
-    const allVideos = [...DEFAULT_VIDEOS, ...uploadedVideos];
-    if (loadedCountEl) loadedCountEl.textContent = allVideos.length;
-    if (clearUploadsBtn) {
-      clearUploadsBtn.style.display = uploadedVideos.length > 0 ? 'inline-flex' : 'none';
-    }
-
-    currentVisibleVideos = allVideos.filter((v) => activeFilter === 'all' || v.category === activeFilter);
+    currentVisibleVideos = DEFAULT_VIDEOS.filter((v) => activeFilter === 'all' || v.category === activeFilter);
+    if (loadedCountEl) loadedCountEl.textContent = currentVisibleVideos.length;
     videoGrid.innerHTML = '';
 
     currentVisibleVideos.forEach((item, idx) => {
       const card = document.createElement('div');
       card.className = 'adobe-post-card adobe-video-card';
       const slotLabel = `#${String(idx + 1).padStart(2, '0')}`;
-      const src = getVideoSrc(item);
 
       const mediaHtml = item.poster
         ? `<img src="${item.poster}" alt="${item.title}" loading="lazy">`
-        : `<video src="${src}#t=0.5" preload="metadata" muted playsinline></video>`;
+        : `<video src="${item.video}#t=0.5" preload="metadata" muted playsinline></video>`;
 
       card.innerHTML = `
         <div class="adobe-post-top-badges">
@@ -313,49 +179,12 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `;
 
-      if (item.isUpload) {
-        const delBtn = document.createElement('button');
-        delBtn.className = 'adobe-delete-upload-btn';
-        delBtn.type = 'button';
-        delBtn.title = 'Remove uploaded video';
-        delBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-        delBtn.addEventListener('click', async (e) => {
-          e.stopPropagation();
-          await deleteUpload(item.id);
-          if (objectUrls.has(item.id)) {
-            URL.revokeObjectURL(objectUrls.get(item.id));
-            objectUrls.delete(item.id);
-          }
-          uploadedVideos = uploadedVideos.filter((u) => u.id !== item.id);
-          renderGallery();
-          showToast('Uploaded video removed.');
-        });
-        card.appendChild(delBtn);
-      }
-
       card.addEventListener('click', () => openLightbox(idx));
       videoGrid.appendChild(card);
     });
-
-    // Upload slot card at the end of the grid
-    const uploadSlot = document.createElement('div');
-    uploadSlot.className = 'adobe-empty-slot adobe-video-empty-slot';
-    const catName = activeFilter === 'all' ? 'Videos' : (CATEGORY_LABELS[activeFilter] || 'Videos');
-    uploadSlot.innerHTML = `
-      <div class="adobe-empty-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
-      <strong>Upload ${catName}</strong>
-      <span>Click to add video</span>
-    `;
-    uploadSlot.addEventListener('click', () => {
-      if (uploadCategorySelect && activeFilter !== 'all') {
-        uploadCategorySelect.value = activeFilter;
-      }
-      if (uploadInput) uploadInput.click();
-    });
-    videoGrid.appendChild(uploadSlot);
   }
 
-  // ==================== 5. VIDEO LIGHTBOX MODAL ====================
+  // ==================== 4. VIDEO LIGHTBOX MODAL ====================
   const lightbox = document.getElementById('video-lightbox');
   const lightboxPlayer = document.getElementById('video-lightbox-player');
   const lightboxTitle = document.getElementById('video-lightbox-title');
@@ -370,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateLightboxContent() {
     const item = currentVisibleVideos[currentLightboxIdx];
     if (!item || !lightboxPlayer) return;
-    lightboxPlayer.src = getVideoSrc(item);
+    lightboxPlayer.src = item.video;
     lightboxPlayer.load();
     lightboxPlayer.currentTime = 0;
     lightboxPlayer.play().catch(() => {
@@ -437,62 +266,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ==================== 6. EVENT LISTENERS ====================
-  if (uploadBtn && uploadInput) {
-    uploadBtn.addEventListener('click', () => uploadInput.click());
-    uploadInput.addEventListener('change', async (e) => {
-      if (e.target.files.length) {
-        await handleFiles(e.target.files);
-        uploadInput.value = '';
-      }
-    });
-  }
-
-  if (clearUploadsBtn) {
-    clearUploadsBtn.addEventListener('click', async () => {
-      await clearAllUploads();
-      objectUrls.forEach((url) => URL.revokeObjectURL(url));
-      objectUrls.clear();
-      uploadedVideos = [];
-      renderGallery();
-      showToast('Cleared all uploaded videos.');
-    });
-  }
-
-  if (dropzone) {
-    ['dragenter', 'dragover'].forEach((evt) => {
-      dropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        dropzone.classList.add('drag-over');
-      });
-    });
-    ['dragleave', 'drop'].forEach((evt) => {
-      dropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        dropzone.classList.remove('drag-over');
-      });
-    });
-    dropzone.addEventListener('drop', async (e) => {
-      if (e.dataTransfer && e.dataTransfer.files.length) {
-        await handleFiles(e.dataTransfer.files);
-      }
-    });
-  }
-
+  // ==================== 5. EVENT LISTENERS ====================
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       filterBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       activeFilter = btn.getAttribute('data-filter') || 'all';
-      if (uploadCategorySelect && activeFilter !== 'all') {
-        uploadCategorySelect.value = activeFilter;
-      }
       renderGallery();
     });
   });
 
-  getAllUploads().then((items) => {
-    uploadedVideos = items;
-    renderGallery();
-  });
+  renderGallery();
 });
