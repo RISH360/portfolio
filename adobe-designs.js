@@ -347,9 +347,9 @@ document.addEventListener('DOMContentLoaded', () => {
                       "Poster Design"
                   ],
         "desc":  "Posters creative designed in Adobe Creative Suite.",
-        "image":  "assets/images/posters/Finergy Future Power post 08.2.jpg",
+        "image":  "assets/images/posters/Finergy Future Power post 08.2.jpg",
         "category":  "posters",
-        "title":  "Finergy Future Power post 08.2",
+        "title":  "Finergy Future Power post 08.2",
         "categoryLabel":  "Posters"
     },
     {

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Mohamed Rishan — Web Design Gallery featuring sports portals, dashboards, and responsive web interfaces.">
+  <title>Web Design Gallery — MOHAMED RISHAN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700;900&family=Syne:wght@700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="futuristic-theme adobe-gallery-page">
+
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+  <canvas id="cursor-canvas" class="cursor-trail-canvas"></canvas>
+
+  <div class="cyber-grid-overlay"></div>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+  <div class="ambient-glow glow-4"></div>
+
+  <div class="scroll-progress-bar" id="scroll-progress"></div>
+
+  <header class="site-header scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo magnetic-btn">
+        <span class="logo-symbol"><i class="fa-solid fa-cube"></i></span>
+        <span class="logo-text">RISHAN<span class="dot">.</span></span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html#home" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="mobile-designs.html" class="nav-link">Mobile Designs</a></li>
+          <li class="nav-item"><a href="web-designs.html" class="nav-link active">Web Designs</a></li>
+          <li class="nav-item"><a href="adobe-designs.html" class="nav-link">Adobe Designs</a></li>
+          <li class="nav-item"><a href="adobe-videos.html" class="nav-link">Adobe Videos</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html#work" class="btn btn-outline btn-sm nav-cta magnetic-btn">
+          <i class="fa-solid fa-arrow-left"></i> Back to Portfolio
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="adobe-gallery-main">
+    <section class="section adobe-gallery-hero">
+      <div class="container">
+        <div class="adobe-gallery-header">
+          <div class="adobe-hero-badges">
+            <span class="section-tag">WEB INTERFACES &amp; PORTALS</span>
+            <span class="adobe-count-pill">
+              <i class="fa-solid fa-laptop-code"></i> <span id="loaded-web-count">2</span> Projects
+            </span>
+          </div>
+
+          <h1 class="section-title adobe-gallery-title">
+            Web <span class="gradient-text">DESIGN</span> Gallery<span class="title-dot">.</span>
+          </h1>
+          <p class="section-description">
+            Responsive web portals, sports analytics dashboards, and interactive digital product interfaces crafted in
+            Figma. Click any design to inspect full-size.
+          </p>
+        </div>
+
+        <div class="adobe-toolbar glass-panel">
+          <div class="adobe-filter-group" id="web-filters">
+            <button class="filter-btn active" data-filter="all">All Web Designs</button>
+            <button class="filter-btn" data-filter="portals">Sports Portals</button>
+          </div>
+        </div>
+
+        <div class="adobe-video-grid" id="web-gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="web-lightbox" aria-hidden="true">
+    <div class="modal-dialog glass-panel adobe-lightbox-dialog">
+      <button class="modal-close" id="lightbox-close-btn" aria-label="Close lightbox">&times;</button>
+
+      <div class="adobe-lightbox-body">
+        <div class="adobe-lightbox-media">
+          <button class="lightbox-nav-btn lightbox-prev" id="lightbox-prev-btn" aria-label="Previous design">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <img id="lightbox-img" src="" alt="Web Design">
+          <button class="lightbox-nav-btn lightbox-next" id="lightbox-next-btn" aria-label="Next design">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="adobe-lightbox-info">
+          <div class="adobe-lightbox-meta">
+            <span class="modal-category-badge" id="lightbox-category">Web Design</span>
+            <span class="adobe-lightbox-index" id="lightbox-index">#01 / 6</span>
+          </div>
+          <h3 class="adobe-lightbox-title" id="lightbox-title">Web Title</h3>
+          <p class="adobe-lightbox-desc" id="lightbox-desc"></p>
+          <div class="adobe-lightbox-tools" id="lightbox-tools"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-symbol"><i class="fa-solid fa-cube"></i></span>
+            <span class="logo-text">RISHAN<span class="dot">.</span></span>
+          </a>
+          <p class="footer-tagline">Designing the visual future, one pixel &amp; frame at a time.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="index.html#home">Home</a>
+          <a href="mobile-designs.html">Mobile Designs</a>
+          <a href="web-designs.html">Web Designs</a>
+          <a href="adobe-designs.html">Adobe Designs</a>
+          <a href="adobe-videos.html">Adobe Videos</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Mohamed Rishan. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="web-designs.js"></script>
+</body>
+
+</html>

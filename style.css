@@ -3336,12 +3336,53 @@ video::-internal-media-controls-fullscreen-button {
 }
 
 .adobe-more-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  border-color: rgba(56, 189, 248, 0.45);
-  background: rgba(15, 23, 42, 0.6);
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(15, 23, 42, 0.65);
   backdrop-filter: blur(12px);
+  animation: adobe-more-pulse 2.8s ease-in-out infinite;
+}
+
+.adobe-more-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.35) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: adobe-more-shimmer 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes adobe-more-pulse {
+  0%, 55%, 100% {
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 0 0 rgba(56, 189, 248, 0);
+  }
+  75% {
+    border-color: #38BDF8;
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.45), inset 0 0 12px rgba(56, 189, 248, 0.14);
+  }
+}
+
+@keyframes adobe-more-shimmer {
+  0%, 55% {
+    left: -120%;
+  }
+  85%, 100% {
+    left: 140%;
+  }
 }
 
 .adobe-more-btn:hover {
