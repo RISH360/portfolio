@@ -773,7 +773,7 @@ button, input, select, textarea {
 /* Designer Profile Bar matching reference image */
 .hero-profile-bar {
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 1fr 270px;
   gap: 36px;
   padding: 32px 36px;
   align-items: center;
@@ -781,18 +781,30 @@ button, input, select, textarea {
   border: 1px solid var(--border-glass);
 }
 
+.profile-info-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 .profile-left {
   display: flex;
   align-items: center;
   gap: 20px;
-  border-right: 1px solid var(--border-glass);
-  padding-right: 28px;
+  border-bottom: 1px solid var(--border-glass);
+  padding-bottom: 20px;
+}
+
+.profile-photo-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .profile-photo-frame {
   position: relative;
-  width: 100px;
-  height: 100px;
+  width: 250px;
+  height: 295px;
   flex-shrink: 0;
 }
 
@@ -800,8 +812,10 @@ button, input, select, textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: var(--radius-md);
-  border: 2px solid rgba(255, 255, 255, 0.15);
+  object-position: center top;
+  border-radius: var(--radius-lg);
+  border: 2px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
 .profile-status-ring {
@@ -2816,11 +2830,18 @@ video::-internal-media-controls-fullscreen-button {
     gap: 28px;
     padding: 28px;
   }
+  .profile-photo-side {
+    order: -1;
+  }
+  .profile-photo-frame {
+    width: 210px;
+    height: 250px;
+  }
   .profile-left {
     border-right: none;
     border-bottom: 1px solid var(--border-glass);
     padding-right: 0;
-    padding-bottom: 22px;
+    padding-bottom: 18px;
   }
   .profile-right {
     grid-template-columns: 1fr;
@@ -2961,8 +2982,8 @@ video::-internal-media-controls-fullscreen-button {
     padding-bottom: 18px;
   }
   .profile-photo-frame {
-    width: 84px;
-    height: 84px;
+    width: 190px;
+    height: 225px;
   }
   .profile-name {
     font-size: 1.15rem;
